@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        div {
+            background-color: blue;
+            color: yellow;
+            width: 500px;
+            margin: auto;
+            padding: 15px;
+        }
+        td{
+            width: 40px;
+            height: 40px;
+            text-align: center;
+        }
+        table, td, th{
+            border:1px solid white;
+            border-collapse: collapse;
+            margin:30px;
+        }
+        .verdeGris{
+            background-color: lightgreen;
+            color: darkgray;
+        }
+        .amarilloAzul{
+            background-color: yellow;
+            color: blue;
+        }
+        #escudo{
+            background-color: white;
+            background-image: url('real-madrid.png');
+            background-size: 40px;
+            background-repeat: no-repeat;
+        }
+    </style>
+</head>
+
+<body onload="displayResult(myHeader);">
+
+    <p id="pp">Primer párrafo</p>
+    <div>
+        <table>
+            <tr>
+                <td class="verdeGris">1</td>
+                <td class="verdeGris">2</td>
+                <td class="amarilloAzul" onclick="cambiaCelda9();">3</td>
+            </tr>
+            <tr>
+                <td id="escudo"></td>
+                <td class="amarilloAzul">5</td>
+                <td class="amarilloAzul">6</td>
+            </tr>
+            <tr>
+                <td class="verdeGris">7</td>
+                <td class="verdeGris">8</td>
+                <td id="c9">9</td>
+            </tr>
+        </table>
+        <p>Segundo párrafo</p>
+        <p id="myHeader">Tercer párrafo</p>
+    </div>
+    <p>Cuarto párrafo</p>
+    <button  onclick="cambiarPP();">Pulsa aquí</button>
+
+    <script>
+        function displayResult() {
+            document.getElementById("myHeader").innerHTML = "Have a nice day!";
+        }
+        function cambiarPP() {
+            document.getElementById("pp").innerHTML = "Esto lo he cambiado pulsando el botón";
+        }
+         function cambiaCelda9() {
+            if (document.getElementById("c9").style.color == "blue"){
+                document.getElementById("c9").style.backgroundColor = "blue";
+                document.getElementById("c9").style.color = "yellow";
+            }
+            else{
+                document.getElementById("c9").style.backgroundColor = "yellow";
+                document.getElementById("c9").style.color = "blue";
+            }
+        }
+    </script>
+</body>
+</html>

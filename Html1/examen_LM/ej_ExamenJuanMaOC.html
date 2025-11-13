@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Travel</title>
+     <link rel="icon" type="image/png" href="./imagen/mountains.png">
+    <style>
+        body{
+            background-color: gainsboro;
+            font-family: Arial, Helvetica, sans-serif;
+        }
+
+        nav{
+            padding: 10px;
+            background-color: darkblue;
+            color: white;
+            display: flex;
+            text-align: center;
+        }
+        img{
+            width: 60%;
+        }
+
+        nav ul{
+            list-style-type: none;
+        }
+
+        article ul{
+            list-style: upper-alpha;
+        }
+
+        header{
+            margin-left: 32%;
+            text-decoration: underline;
+        }
+
+        section{
+            margin: 10px;
+            padding: 20px;
+            background-color: lightblue;
+            font-family: 'Courier New', Courier, monospace;
+            float: left;
+            width: 40%;
+            font-style: italic;
+        }
+
+        .fondoazulclaro{
+            padding: 20px;
+            margin: 10px;
+            background-color: aquamarine;
+            float: left;
+        }
+
+        h1{
+            font-size:25px;
+        }
+
+        footer{
+            padding: 20px;
+            clear: both;
+            background-color: darkgray;
+            text-align: center;
+        }
+
+        table,tr,th,td {
+			border: 1px solid black;
+			border-collapse: collapse;
+            text-align: center;
+            padding: 10px;
+            background-color: white;
+            margin: 10px;
+		}
+
+        th{
+           background-color: lightgray; 
+        }
+        .verde{
+            background-color: green ;
+            color: white;
+        }
+
+        .naranja{
+            background-color: orange;
+        }
+
+        
+        q{
+            color: yellow;
+        }   
+    </style>
+</head>
+
+<body onload="cambiarF()";>
+    <nav>
+        <ul>
+            <li>Inicio</li>
+            <li>Itinerario</li>
+            <li>Contacto</li>
+        </ul>
+        <header>
+            <h1>Mi Viaje a las <q>Montañas</q> 🏔️</h1>
+        </header>
+    </nav>    
+        
+    <section id="plateral">
+        <h1>La Aventura Comienza</h1>
+        <img src="imagen/paisaje.jpg" alt="" title="Un paisaje cualquiera">
+        <p>Este viaje representa una oportunidad única para conectar con la naturaleza. La planificación detallada es clave para el éxito de nuestra expedición en la sierra. Detalles de la Expedición</p>
+    </section>
+
+    <article class="fondoazulclaro">
+        <h1>Equipamiento Esencial</h1>
+            <ul>
+                <li>Botas de montaña impermeables</li>
+                <li>Mochila de 40 litros</li>
+                <li>Agua y filtros de potabilización</li>
+                <li>Linterna frontal</li>
+                <li>Botiquín de primeros auxilio</li>
+            </ul>
+    </article>
+
+    <aside class="fondoazulclaro">
+        <h1>Detalles de la Expedición</h1>
+        <table>
+			<tr>
+                <th rowspan="2">Día</th>
+				<th colspan="2">Actividad</th>
+			</tr>
+			
+			<tr>
+				<th>Mañana</th>
+				<th>Tarde</th>              
+			</tr>
+			
+			<tr>
+				<td>Día 1</td>
+				<td class="verde">Senderismo</td>
+				<td> Rafting</td>                
+			</tr>
+			
+			<tr>
+				<td>Día 2</td>
+				<td class="naranja">Escalada</td>
+				<td class="verde">Running</td>                
+			</tr>	
+			
+			<tr>
+				<td>Día 3</td>
+				<td>Descenso</td>
+				<td class="naranja">Kick Boxing</td>                
+			</tr>	
+            
+            <tr>
+				<td>Día 4</td>
+				<td class="verde"> Via Ferrata</td>
+				<td class="verde"> Running</td>                
+			</tr>	
+			
+			<tr>
+				<td>Día 5</td>
+				<td>Canoa</td>
+				<td>Rafting</td>                
+			</tr>
+		</table>
+    </aside>
+
+    <button id="modo"onclick="cambiarM()">Activar Modo Noche</button>
+    
+    <footer id="miFooter">© 2024 - Todos los derechos reservados</footer>
+
+<script>
+    var estadoModo = 0;
+    function cambiarM(){
+        if (estadoModo == 0) {
+            document.getElementById("modo").innerHTML = "Activar Modo Dia";
+            document.getElementById("plateral").style.backgroundColor = "darkblue";
+            document.getElementById("plateral").style.color = "white";
+            estadoModo = 1; 
+        } else {
+            document.getElementById("modo").innerHTML = "Activar Modo Noche";
+            document.getElementById("plateral").style.backgroundColor = "lightblue";
+            document.getElementById("plateral").style.color = "black";
+            estadoModo = 0; 
+        }
+    } 
+    function cambiarF(){
+        document.getElementById("miFooter").innerHTML = "© 2025 - Todos los derechos reservados";
+    }
+     
+</script>
+            
+</body>
+</html>

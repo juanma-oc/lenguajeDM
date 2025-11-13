@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        div {
+            background-color: blue;
+            color: yellow;
+            width: 500px;
+            margin: auto;
+            padding: 15px;
+        }
+        td{
+            width: 40px;
+            height: 40px;
+            text-align: center;
+        }
+        table,td,th{
+            border: 1px solid white;
+            border-collapse: collapse;
+            margin: 30px;
+        }
+        
+        .verdeGris{
+            background-color: lightgreen;
+            color: grey;
+        }
+        .amarilloAzul{
+            background-color: yellow;
+            color: blue;
+        
+        }
+        #imagenFondo{
+            background-color: antiquewhite;
+            background-image: url('escudo.png');
+            background-size: 40px;
+            background-repeat: no-repeat;
+            
+        }
+        
+        
+        button {
+            background-color: #4CAF50;
+            color: white;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            margin-top: 10px;
+        }
+        
+        button:hover {
+            background-color: #45a049;
+        }
+    </style>
+</head>
+
+<body onload="displayResult();">
+
+    <p id="primerParrafo">Primer párrafo</p>
+    <div>
+        <table>
+            <tr>
+                <td class="amarilloAzul">1</td>
+                <td class="amarilloAzul">2</td>
+                <td class="verdeGris" onclick="cambiaCelda9()">3</td>
+            </tr>
+            <tr>
+                <td id="imagenFondo">4</td>
+                <td class="verdeGris">5</td>
+                <td class="verdeGris">6</td>
+            </tr>
+            <tr>
+                <td class="amarilloAzul">7</td>
+                <td class="amarilloAzul">8</td>
+                <td id="c9">9</td>
+            </tr>
+        </table>
+        <p>Segundo párrafo</p>
+        <p>Tercer párrafo</p>
+    </div>
+    <img src="mapa.png" height="200" alt="Mapa" id="imagen"></td>
+    <p id="myHeader">Cuarto párrafo</p>
+    <button onclick="cambiarPP()">Pulsa aquí</button>
+    <script>
+        var estadoImagen = 0;
+        function displayResult(){
+            document.getElementById("myHeader").innerHTML = "Have a nice day";
+        }
+		
+        function cambiarPP(){
+            document.getElementById("primerParrafo").innerHTML = "Cambio pulsando botón";
+            if (estadoImagen == 0) {
+                document.getElementById("imagen").src = "escudo.png";
+                estadoImagen = 1; 
+            } else {
+                document.getElementById("imagen").src = "mapa.png";
+                estadoImagen = 0; 
+            }
+        }   
+
+        function cambiaCelda9() {
+            if (document.getElementById("c9").style.color == "blue"){
+                document.getElementById("c9").style.backgroundColor = "blue";
+                document.getElementById("c9").style.color = "yellow";
+            }
+            else{
+                document.getElementById("c9").style.backgroundColor = "yellow";
+                document.getElementById("c9").style.color = "blue";
+            }
+        }
+
+        
+    </script>
+</body>
+
+</html>
