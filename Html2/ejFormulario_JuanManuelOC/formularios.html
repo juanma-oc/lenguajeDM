@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Formulario</title>
+    <style>
+        body{
+            background-color: aquamarine;
+        }
+        header{
+            background-color: green;
+            color: white;
+            text-align: center;
+            font-size: 30px;
+            padding: 20px;
+        }
+        section{
+            background-color: beige;
+            padding: 18px;
+            margin: 20px;
+            width: 55%;
+        }
+        aside{
+            float: left;
+            width: 55%;
+            margin: 10px;
+        }
+        footer{
+            background-color: darkseagreen;
+            color: white;
+            text-align: center;
+            font-style: italic;
+            padding: 25px;
+        }
+        .img1{
+            width: 179px;
+            margin: 20px;
+        }
+        .imgboton{
+            width: 70px;
+        }
+        button{
+            margin: 30px;
+            padding: 10px;
+        }
+        #p1{
+            text-align: center;
+        }
+    </style>
+
+</head>
+<body>
+    <header>CNI Centro Nacional de Inteligencia </header>
+
+    <section>
+        <h2> Solicitud de Acceso</h2>
+        <form action="https://www.w3schools.com/action_page.php">
+            <aside>
+                <br>
+                <fieldset>
+                <legend>Datos Personales</legend>
+
+                <label for="nombre">Nombre:</label><br>
+                <input type="text" id="nombre" name="nombre" value="Juan" required><br>
+                <label for="apell">Apellido:</label><br>
+                <input type="text" id="apell" name="apell" value="Gonzalez" required><br><br>
+
+                <label for="sexo">Sexo</label><br>
+                <input type="radio" id="male" name="sexo" value="Hombre">
+                <label for="male">Hombre</label><br>
+                <input type="radio" id="female" name="sexo" value="Mujer">
+                <label for="female">Mujer</label><br>
+                
+                <br>
+                <label for="favcolor">Color Favorito:</label>
+                <input type="color" id="favcolor" name="favcolor"><br>
+
+                <br>
+                <label for="cumple">Fecha de Nacimiento:</label>
+                <input type="date" id="cumple" name="cumple"><br>
+
+                <br>
+                <label for="email">Email:</label>
+                <input type="email" id="email" name="email" required><br>
+
+                <br>
+                <label for="dni">DNI:</label>
+                <input type="text" id="dni" name="dni" pattern="[0-9]{8}[A-Z]" required><br>
+
+                <br>
+                <label for="age">Edad de ingreso en el cuerpo:</label>
+                <input type="range" id="age" name="age" min="18" max="35" oninput="edad.value = this.value"/>
+                <output id="edad"></output> <br>
+
+                <br>
+                <label for="web">Pagina web:</label>
+                <input type="search" id="web" name="web">
+                </fieldset>
+
+                <br>
+                <button type="submit">
+                    <img src="imagenes/Button-Ok-icon.png" class="imgboton">
+                </button>            
+                <button type="reset">
+                    <img src="imagenes/restart-png-open-2000.png" class="imgboton">
+                </button>  
+            </aside>     
+        </form> 
+
+             <nav>
+                 <fieldset>
+                    <legend>Datos de Conexion</legend>
+                        <label for="username">Usuario:</label><br>
+                        <input type="text" id="username" name="username" maxlength="8"><br>
+                        <label for="pwd1">Contraseña de acceso:</label><br>
+                        <input type="password" id="pwd1" name="pwd1" maxlength="8" placeholder="Introduce 8 caracteres, sin símbolos especiales"><br>
+                        <label for="pwd2">Repite la contraseña:</label><br>
+                        <input type="password" id="pwd2" name="pwd2" maxlength="8" placeholder="Repita la contraseña"><br>
+                </fieldset>
+                <fieldset>
+                    <legend>Otros Datos</legend>
+                        <p>Motivacion que le mueve</p>
+                        <textarea name="message" rows="4" cols="35">
+                        </textarea>
+    
+                        <p>¿Como ha llegado hasta aqui?</p>
+                          <select id="op" name="op">
+                            <option value="op1">- selecciona -</option>
+                        </select>
+                </fieldset>
+                <br>
+                <b>Gobierno de España</b>
+                <img src="imagenes/cni2.jpeg" class="img1" alt="">
+            </nav>
+            <p id="p1">Cumplimentado un... <progress value="20" max="100"></progress></p>
+            <br>
+    </section>
+    <img src="imagenes/cni1.png" class="img1">
+    <footer> <b>Contactanos: </b>Avenida de Padre Huidobro s/n, 28023 Madrid- info@cniconsultoria.es</footer>
+</body>
+</html>

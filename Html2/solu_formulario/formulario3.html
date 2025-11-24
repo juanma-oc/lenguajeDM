@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <style>
+	body { background-color: aquamarine;}
+        section { padding: 20px;}
+
+        form {
+            background-color: beige;
+            padding: 20px;
+            width:auto;
+            border: 1px solid;
+            float:left;
+        }
+
+        img {
+            float: right;
+            padding: 30px;
+        }
+
+        header {
+            background-color: darkgreen;
+            padding: 30px;
+            text-align: center;
+            font-size: 35px;
+            color: white;
+        }    
+
+        footer {
+            background-color: darkseagreen;
+            padding: 10px;
+            text-align: center;
+            font-style: italic;
+            color: white;
+            clear: both;
+        }
+
+        article {
+            float: left;
+            padding: 15px;
+            
+        }
+
+        .boton {
+            padding: 15px;
+            margin: 30px;
+        }
+ 
+        button {
+	    border: 0; 
+	    background-color: transparent;
+	}
+
+        .alcentro {text-align: center;}
+        
+    </style>    
+</head>
+<body onload="inicializarUsuario()";>
+
+<header>CNI Centro Nacional de Inteligencia</header>
+<section>
+
+<form  action="https://www.w3schools.com/action_page.php">
+ <b><h2>Solicitud de Acceso</h2></b>
+ <article>
+     <br>
+     <fieldset>
+        <legend>Datos Personales</legend>
+        Nombre:<br>
+        <input type="text" name="firstname" value="Juan" required>
+        <br>
+        Apellidos:<br>
+        <input type="text" name="lastname" value="González" required>
+        <br>
+        <br>Sexo
+        <br>
+        <input type="radio" name="sexo" value="Hombre" checked="checked"> Hombre
+        <br>
+        <input type="radio" name="sexo" value="Mujer"> Mujer
+        <br>
+        <br>
+        Color favorito:
+        <input type="color" name="color"><br><br>
+        Fecha de Nacimiento:
+        <input type="date" name="fecha"><br>
+        <br>
+        Email:
+        <input type="email" id="email" name="paco" required><br>
+        <br>
+        DNI:
+        <input type="text" name="dni" pattern="[0-9]{8}[a-zA-Z]" autofocus><br>
+        <br>
+        Edad de ingreso en el cuerpo:
+        <input type="range" name="edad" min="18" max="35" oninput="edad2.value = edad.value">
+         <output name="edad2" id="edad2"></output><br>
+       <br>
+        Página web:
+        <input type="url" name="web"><br>
+      </fieldset>
+      <br>
+      <button type="submit" name="enviar" ><img src="imagenes/Button-Ok-icon.png" alt="enviar" width="100px"/></button>
+      <button type="reset" name="borrar" ><img src="imagenes/restart-png-open-2000.png" alt="borrar" width="90px"/></button>
+      </article>
+      <article>
+        <fieldset>
+            <legend>Datos de conexión</legend>
+            Usuario:<br>
+            <input type="text" id="usuario" name="usuario">
+            <br>
+            Contraseña de acceso:<br>
+            <input type="password" name="pwd" placeholder="Introduzca caracteres no especiales" maxlength="8">
+            <br>
+            Repita contraseña:<br>
+            <input type="password" name="pwd2" id="pdw2" placeholder="Repita la contraseña" maxlength="8">
+            <br>
+          </fieldset>
+          <br>
+          <fieldset>
+            <legend>Otros Datos</legend>
+          <label for="motivo">Motivación que le mueve</label> <br/>
+          <textarea id="motivo" name="motivo" cols="35" rows="4"></textarea><br/><br>
+          <label for="cono">¿Cómo ha llegado hasta aquí?</label> <br/>
+          <select id="cono" name="cono" onchange="cambiarDatos();">
+            <option value="" selected="selected">- selecciona -</option>
+            <option value="cni">Un colega del CNI</option>
+            <option value="google">Google</option>
+            <option value="revistas">Revistas de espías</option>
+            <option value="pelis">Películas</option>
+            <option value="otro">Otros</option>
+        </select>
+        <br>
+          </fieldset>
+          <br><span class="alcentro"><b>
+          Gobierno de España</b></span><br>
+          <img src="imagenes/cni2.jpeg" width="200px" >
+      </article>
+  <br>
+ <br><br><p class="alcentro">Cumplimentando un...
+               <progress name="progreso" value="20" max="100" ></progress></p>
+  
+</form> 
+
+<img src="imagenes/cni1.png" width="250px">
+
+
+</section>
+<footer>
+<p>
+<b>Contáctanos: </b><i>Avenida de Padre Huidobro s/n, 28023 Madrid - info@cniconsultoria.es</i>
+</footer>
+
+<script>
+    function inicializarUsuario(){
+        usuario = prompt("Introduzca nombre de usuario: ");
+        document.getElementById('usuario').value=usuario;
+        document.getElementById('email').value=usuario+"@gmail.com";
+    }
+    function cambiarDatos(){
+        if (document.getElementById("cono").value=="google")
+            document.getElementById("pdw2").disabled = true;
+        else 
+            document.getElementById("pdw2").disabled = false;
+    }
+</script>
+
+</body>
+</html>
